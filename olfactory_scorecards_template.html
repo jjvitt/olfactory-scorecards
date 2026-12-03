@@ -64,56 +64,59 @@
     const { useState } = React;
 
 const ANCILLARY = {
-  "BLK":   { anc_net: 58385.38, anc_pct: 8.83, anc_orders: 0, py_net: 0, pct_chg: null },
-  "MOT":   { anc_net: 39872.11, anc_pct: 9.09, anc_orders: 0, py_net: 0, pct_chg: null },
-  "ATL":   { anc_net: 42830.19, anc_pct: 11.41, anc_orders: 0, py_net: 0, pct_chg: null },
-  "UNION": { anc_net: 29286.25, anc_pct: 9.30, anc_orders: 0, py_net: 0, pct_chg: null },
-  "PHL":   { anc_net: 31579.98, anc_pct: 9.85, anc_orders: 0, py_net: 0, pct_chg: null },
-  "GEO":   { anc_net: 30819.64, anc_pct: 10.12, anc_orders: 0, py_net: 0, pct_chg: null },
-  "BOS":   { anc_net: 29390.71, anc_pct: 9.57, anc_orders: 0, py_net: 0, pct_chg: null },
-  "WBG":   { anc_net: 18848.53, anc_pct: 9.25, anc_orders: 0, py_net: 0, pct_chg: null },
-  "DAL":   { anc_net: 18244.26, anc_pct: 9.81, anc_orders: 0, py_net: 0, pct_chg: null },
-  "MIA":   { anc_net: 11162.67, anc_pct: 6.56, anc_orders: 0, py_net: 0, pct_chg: null },
+  "BLK":   { anc_net: 59980.72, anc_pct: 9.17, anc_orders: 0, py_net: 0, pct_chg: null },
+  "MOT":   { anc_net: 39871.41, anc_pct: 9.51, anc_orders: 0, py_net: 0, pct_chg: null },
+  "ATL":   { anc_net: 45432.26, anc_pct: 11.92, anc_orders: 0, py_net: 0, pct_chg: null },
+  "UNION": { anc_net: 29322.26, anc_pct: 9.36, anc_orders: 0, py_net: 0, pct_chg: null },
+  "PHL":   { anc_net: 29775.69, anc_pct: 9.61, anc_orders: 0, py_net: 0, pct_chg: null },
+  "GEO":   { anc_net: 31136.31, anc_pct: 10.57, anc_orders: 0, py_net: 0, pct_chg: null },
+  "BOS":   { anc_net: 26237.88, anc_pct: 9.09, anc_orders: 0, py_net: 0, pct_chg: null },
+  "WBG":   { anc_net: 19426.72, anc_pct: 9.72, anc_orders: 0, py_net: 0, pct_chg: null },
+  "DAL":   { anc_net: 18349.59, anc_pct: 10.25, anc_orders: 0, py_net: 0, pct_chg: null },
+  "MIA":   { anc_net: 10173.76, anc_pct: 6.98, anc_orders: 0, py_net: 0, pct_chg: null },
 };
 const stores = [
-  { name: "Bleecker Street",      code: "BLK",   city: "New York, NY",       gross_sales: 661348.00,  net_sales: 517265.38,  discounts: -142384.45, returns: -1698.17,  labor_cost: 99134.70, hours: 4719.91, headcount: 34, event_rev: 127926.00 },
-  { name: "Atlanta Ponce Market", code: "ATL",   city: "Atlanta, GA",        gross_sales: 375390.00,  net_sales: 322016.25,  discounts: -52201.50,  returns: -1172.25,  labor_cost: 70622.21, hours: 3542.13, headcount: 21, event_rev: 22467.00  },
-  { name: "281 Mott Street",      code: "MOT",   city: "New York, NY",       gross_sales: 438775.00,  net_sales: 381886.09,  discounts: -56051.40,  returns: -837.51,   labor_cost: 54396.88, hours: 2707.03, headcount: 32, event_rev: 112707.00 },
-  { name: "Union Market",         code: "UNION", city: "Washington, DC",     gross_sales: 315020.00,  net_sales: 268859.50,  discounts: -43748.25,  returns: -2412.25,  labor_cost: 55697.34, hours: 2557.60, headcount: 19, event_rev: 12770.00  },
-  { name: "Boston Newbury",       code: "BOS",   city: "Boston, MA",         gross_sales: 307270.00,  net_sales: 265776.57,  discounts: -40301.00,  returns: -1192.43,  labor_cost: 54201.20, hours: 2420.63, headcount: 12, event_rev: 40191.00  },
-  { name: "Georgetown",           code: "GEO",   city: "Washington, DC",     gross_sales: 304450.00,  net_sales: 266899.16,  discounts: -37274.50,  returns: -276.34,   labor_cost: 52811.94, hours: 2163.26, headcount: 9, event_rev: 33325.00  },
-  { name: "Williamsburg",         code: "WBG",   city: "Brooklyn, NY",       gross_sales: 203668.00,  net_sales: 180845.40,  discounts: -22426.25,  returns: -396.35,    labor_cost: 33396.62, hours: 1676.65, headcount: 17, event_rev: 10627.00  },
-  { name: "Philadelphia",         code: "PHL",   city: "Philadelphia, PA",   gross_sales: 320655.00,  net_sales: 274372.45,  discounts: -44011.75,  returns: -2270.80,  labor_cost: 62604.07, hours: 3090.76, headcount: 17, event_rev: 19343.00  },
-  { name: "Dallas",               code: "DAL",   city: "Dallas, TX",         gross_sales: 185960.00,  net_sales: 158696.80,  discounts: -26753.20,  returns: -510.00,   labor_cost: 42043.85, hours: 1994.48, headcount: 12, event_rev: 8146.00   },
-  { name: "Wynwood",              code: "MIA",   city: "Miami, FL",          gross_sales: 170185.00,  net_sales: 149827.25,  discounts: -20027.75,  returns: -330.00,   labor_cost: 31941.67, hours: 1668.15, headcount: 8, event_rev: 14426.00  },
+  { name: "Bleecker Street",     code: "BLK",   city: "New York, NY",      gross_sales: 654322.00,  net_sales: 503664.98,  discounts: -148869.50,  returns: -1787.52,  labor_cost: 117746.70, hours: 5583.32, headcount: 34, event_rev: 127926.00 },
+  { name: "Atlanta Ponce Market",  code: "ATL",   city: "Atlanta, GA",       gross_sales: 381005.00,  net_sales: 325721.98,  discounts: -54627.75,  returns: -655.27,  labor_cost: 86268.27, hours: 4288.83, headcount: 21, event_rev: 22467.00 },
+  { name: "281 Mott Street",     code: "MOT",   city: "New York, NY",      gross_sales: 419465.00,  net_sales: 364533.24,  discounts: -54040.90,  returns: -890.86,  labor_cost: 63977.27, hours: 3187.09, headcount: 32, event_rev: 112707.00 },
+  { name: "Union Market",        code: "UNION", city: "Washington, DC",    gross_sales: 313114.00,  net_sales: 268223.60,  discounts: -42965.10,  returns: -1925.30,  labor_cost: 64851.75, hours: 3056.22, headcount: 18, event_rev: 12770.00 },
+  { name: "Boston Newbury",      code: "BOS",   city: "Boston, MA",        gross_sales: 288676.00,  net_sales: 245845.18,  discounts: -41785.00,  returns: -1045.82,  labor_cost: 64730.92, hours: 2881.26, headcount: 13, event_rev: 40191.00 },
+  { name: "Georgetown",          code: "GEO",   city: "Washington, DC",    gross_sales: 294695.00,  net_sales: 258644.66,  discounts: -35774.00,  returns: -276.34,  labor_cost: 60029.94, hours: 2466.68, headcount: 9, event_rev: 33325.00 },
+  { name: "Williamsburg",        code: "WBG",   city: "Brooklyn, NY",      gross_sales: 199863.00,  net_sales: 175650.70,  discounts: -23815.00,  returns: -397.30,  labor_cost: 37896.92, hours: 1876.25, headcount: 19, event_rev: 10627.00 },
+  { name: "Philadelphia",        code: "PHL",   city: "Philadelphia, PA",  gross_sales: 309778.00,  net_sales: 265376.20,  discounts: -42443.75,  returns: -1958.05,  labor_cost: 73314.13, hours: 3586.87, headcount: 15, event_rev: 19343.00 },
+  { name: "Dallas",              code: "DAL",   city: "Dallas, TX",        gross_sales: 178991.00,  net_sales: 151740.19,  discounts: -26925.81,  returns: -325.00,  labor_cost: 49449.36, hours: 2336.09, headcount: 11, event_rev: 8146.00 },
+  { name: "Wynwood",             code: "MIA",   city: "Miami, FL",         gross_sales: 145773.00,  net_sales: 125084.75,  discounts: -20198.25,  returns: -490.00,  labor_cost: 35861.46, hours: 1901.12, headcount: 9, event_rev: 14426.00 },
 ];
 
 // Previous period data (shifted from prior run) for week-on-week comparison
 const PREV_STORES = [
-  { name: "Bleecker Street",      code: "BLK",   city: "New York, NY",       gross_sales: 675853.00,  net_sales: 535566.88,  discounts: -138692.95, returns: -1593.17,  labor_cost: 104046.69, hours: 4991.33, headcount: 36, event_rev: 127926.00 },
-  { name: "Atlanta Ponce Market", code: "ATL",   city: "Atlanta, GA",        gross_sales: 399905.00,  net_sales: 343179.02,  discounts: -55711.00,  returns: -1014.98,  labor_cost: 77146.63, hours: 3864.89, headcount: 22, event_rev: 22467.00  },
-  { name: "281 Mott Street",      code: "MOT",   city: "New York, NY",       gross_sales: 455345.00,  net_sales: 398181.59,  discounts: -56325.90,  returns: -837.51,   labor_cost: 58066.94, hours: 2899.98, headcount: 33, event_rev: 112707.00 },
-  { name: "Union Market",         code: "UNION", city: "Washington, DC",     gross_sales: 323360.00,  net_sales: 275441.25,  discounts: -45696.50,  returns: -2222.25,  labor_cost: 60207.06, hours: 2766.46, headcount: 18, event_rev: 12770.00  },
-  { name: "Boston Newbury",       code: "BOS",   city: "Boston, MA",         gross_sales: 314125.00,  net_sales: 271477.39,  discounts: -41576.00,  returns: -1071.61,  labor_cost: 58872.82, hours: 2633.85, headcount: 12, event_rev: 40191.00  },
-  { name: "Georgetown",           code: "GEO",   city: "Washington, DC",     gross_sales: 310905.00,  net_sales: 274900.16,  discounts: -35728.50,  returns: -276.34,   labor_cost: 58798.85, hours: 2413.19, headcount: 10, event_rev: 33325.00  },
-  { name: "Williamsburg",         code: "WBG",   city: "Brooklyn, NY",       gross_sales: 212568.00,  net_sales: 188389.65,  discounts: -23757.00,  returns: -421.35,    labor_cost: 35884.01, hours: 1835.06, headcount: 19, event_rev: 10627.00  },
-  { name: "Philadelphia",         code: "PHL",   city: "Philadelphia, PA",   gross_sales: 328125.00,  net_sales: 282882.70,  discounts: -43166.50,  returns: -2075.80,  labor_cost: 68457.11, hours: 3422.20, headcount: 17, event_rev: 19343.00  },
-  { name: "Dallas",               code: "DAL",   city: "Dallas, TX",         gross_sales: 193030.00,  net_sales: 165497.05,  discounts: -27022.95,  returns: -510.00,   labor_cost: 45122.67, hours: 2149.76, headcount: 12, event_rev: 8146.00   },
-  { name: "Wynwood",              code: "MIA",   city: "Miami, FL",          gross_sales: 178160.00,  net_sales: 158551.00,  discounts: -19304.00,  returns: -305.00,   labor_cost: 35453.75, hours: 1831.49, headcount: 8, event_rev: 14426.00  },
+  { name: "Bleecker Street",      code: "BLK",   city: "New York, NY",       gross_sales: 663496.00,  net_sales: 508875.08,  discounts: -152933.50, returns: -1687.42,  labor_cost: 108153.54, hours: 5110.60, headcount: 33, event_rev: 127926.00 },
+  { name: "Atlanta Ponce Market", code: "ATL",   city: "Atlanta, GA",        gross_sales: 380320.00,  net_sales: 324799.23,  discounts: -54695.50,  returns: -825.27,  labor_cost: 79608.34, hours: 3964.58, headcount: 20, event_rev: 22467.00  },
+  { name: "281 Mott Street",      code: "MOT",   city: "New York, NY",       gross_sales: 425620.00,  net_sales: 368449.78,  discounts: -56256.90,  returns: -913.32,   labor_cost: 59127.11, hours: 2937.31, headcount: 32, event_rev: 112707.00 },
+  { name: "Union Market",         code: "UNION", city: "Washington, DC",     gross_sales: 319905.00,  net_sales: 273204.95,  discounts: -44804.75,  returns: -1895.30,  labor_cost: 60603.74, hours: 2829.60, headcount: 18, event_rev: 12770.00  },
+  { name: "Boston Newbury",       code: "BOS",   city: "Boston, MA",         gross_sales: 298391.00,  net_sales: 253960.32,  discounts: -43338.25,  returns: -1092.43,  labor_cost: 59653.05, hours: 2658.57, headcount: 13, event_rev: 40191.00  },
+  { name: "Georgetown",           code: "GEO",   city: "Washington, DC",     gross_sales: 296915.00,  net_sales: 259713.66,  discounts: -36925.00,  returns: -276.34,   labor_cost: 51933.26, hours: 2093.01, headcount: 8, event_rev: 33325.00  },
+  { name: "Williamsburg",         code: "WBG",   city: "Brooklyn, NY",       gross_sales: 201653.00,  net_sales: 178079.45,  discounts: -23184.75,  returns: -388.80,    labor_cost: 34928.36, hours: 1733.84, headcount: 18, event_rev: 10627.00  },
+  { name: "Philadelphia",         code: "PHL",   city: "Philadelphia, PA",   gross_sales: 316058.00,  net_sales: 270413.95,  discounts: -43661.00,  returns: -1983.05,  labor_cost: 67652.47, hours: 3304.44, headcount: 15, event_rev: 19343.00  },
+  { name: "Dallas",               code: "DAL",   city: "Dallas, TX",         gross_sales: 178593.00,  net_sales: 151908.19,  discounts: -26274.81,  returns: -410.00,   labor_cost: 46015.91, hours: 2162.89, headcount: 11, event_rev: 8146.00   },
+  { name: "Wynwood",              code: "MIA",   city: "Miami, FL",          gross_sales: 155505.00,  net_sales: 134729.25,  discounts: -20370.75,  returns: -405.00,   labor_cost: 32864.40, hours: 1740.84, headcount: 9, event_rev: 14426.00  },
 ];
 
 const PREV_ANCILLARY = {
-  "BLK":   { anc_net: 59334.29, anc_pct: 8.78, anc_orders: 0, py_net: 0, pct_chg: null },
-  "MOT":   { anc_net: 41261.01, anc_pct: 9.06, anc_orders: 0, py_net: 0, pct_chg: null },
-  "ATL":   { anc_net: 44782.97, anc_pct: 11.20, anc_orders: 0, py_net: 0, pct_chg: null },
-  "UNION": { anc_net: 31179.88, anc_pct: 9.64, anc_orders: 0, py_net: 0, pct_chg: null },
-  "PHL":   { anc_net: 32718.42, anc_pct: 9.97, anc_orders: 0, py_net: 0, pct_chg: null },
-  "GEO":   { anc_net: 30711.23, anc_pct: 9.88, anc_orders: 0, py_net: 0, pct_chg: null },
-  "BOS":   { anc_net: 28955.57, anc_pct: 9.22, anc_orders: 0, py_net: 0, pct_chg: null },
-  "WBG":   { anc_net: 19783.34, anc_pct: 9.31, anc_orders: 0, py_net: 0, pct_chg: null },
-  "DAL":   { anc_net: 19117.22, anc_pct: 9.90, anc_orders: 0, py_net: 0, pct_chg: null },
-  "MIA":   { anc_net: 12025.25, anc_pct: 6.75, anc_orders: 0, py_net: 0, pct_chg: null },
+  "BLK":   { anc_net: 60854.50, anc_pct: 9.17, anc_orders: 0, py_net: 0, pct_chg: null },
+  "MOT":   { anc_net: 40681.30, anc_pct: 9.56, anc_orders: 0, py_net: 0, pct_chg: null },
+  "ATL":   { anc_net: 45621.39, anc_pct: 12.00, anc_orders: 0, py_net: 0, pct_chg: null },
+  "UNION": { anc_net: 30241.35, anc_pct: 9.45, anc_orders: 0, py_net: 0, pct_chg: null },
+  "PHL":   { anc_net: 29977.63, anc_pct: 9.48, anc_orders: 0, py_net: 0, pct_chg: null },
+  "GEO":   { anc_net: 31966.01, anc_pct: 10.77, anc_orders: 0, py_net: 0, pct_chg: null },
+  "BOS":   { anc_net: 27093.87, anc_pct: 9.08, anc_orders: 0, py_net: 0, pct_chg: null },
+  "WBG":   { anc_net: 18993.13, anc_pct: 9.42, anc_orders: 0, py_net: 0, pct_chg: null },
+  "DAL":   { anc_net: 17629.63, anc_pct: 9.87, anc_orders: 0, py_net: 0, pct_chg: null },
+  "MIA":   { anc_net: 10822.59, anc_pct: 6.96, anc_orders: 0, py_net: 0, pct_chg: null },
 };
+
+// Trend history — biweekly buckets aligned to Rippling pay periods (Mon–Sun x2). Labor null = pay period not yet complete in export.
+const HISTORY = {"periods":["2025-12-29","2026-01-12","2026-01-26","2026-02-09","2026-02-23","2026-03-09","2026-03-23","2026-04-06","2026-04-20","2026-05-04","2026-05-18","2026-06-01","2026-06-15","2026-06-29","2026-07-13","2026-07-27","2026-08-10","2026-08-24","2026-09-07","2026-09-21","2026-10-05","2026-10-19","2026-11-02","2026-11-16"],"stores":{"BLK":{"gross":[108447.5,94400.0,92470.0,135338.0,107866.0,126955.0,129331.9,144445.0,110764.0,118670.0,125153.0,103876.0,112860.0,97523.0,107693.0,115225.0,111118.0,106575.0,95660.0,80795.0,116975.0,102565.0,104725.0,105927.0],"net":[97206.23,79529.15,74918.1,111613.5,83406.33,107479.58,106238.3,115529.3,87732.23,99044.5,100455.5,77433.46,89190.86,82059.67,87448.82,93876.25,92228.05,86556.25,76932.5,59729.0,86554.21,76581.12,82176.0,81907.75],"disc":[-11045.5,-14730.0,-17236.5,-18148.86,-24385.1,-19359.0,-22803.6,-28147.5,-22771.0,-19625.5,-24697.5,-25886.6,-23251.75,-14306.0,-20162.0,-21348.75,-18714.95,-19848.75,-18311.75,-21066.0,-29746.25,-25721.0,-22509.0,-23810.0],"ret":[-195.77,-140.85,-315.4,-5575.64,-74.57,-116.42,-290.0,-768.2,-260.77,0.0,0.0,-555.94,-417.39,-1157.33,-82.18,0.0,-175.0,-170.0,-415.75,0.0,-674.54,-262.88,-40.0,-209.25],"anc":[7861.02,5240.33,6453.55,5197.16,7549.0,8243.13,8415.85,13586.08,13141.56,12869.3,12666.3,8961.33,8905.82,10270.54,11031.49,9230.85,8862.54,10273.43,9405.83,6628.08,9698.42,9865.07,10131.2,10197.56],"labor":[16159.1,19126.04,19523.77,20565.5,20093.6,20295.92,20718.42,21767.34,21224.81,21701.59,21723.82,19298.85,20330.86,16421.48,15683.44,16108.48,17825.22,17006.04,18632.62,14038.99,20435.34,18599.71,18155.96,null],"hours":[775.4,905.8,950.1,969.7,952.4,954.3,992.0,1041.2,1014.3,1045.8,1050.1,984.6,979.6,797.6,740.7,788.6,839.8,841.9,884.6,682.9,953.6,854.0,837.6,null]},"MOT":{"gross":[73195.0,54985.0,43290.0,69680.0,44010.0,62660.0,66425.0,74918.0,59580.0,73495.0,68640.0,55610.0,67005.0,55190.0,64860.0,81390.0,76155.0,77540.0,61765.0,64655.0,68165.0,54280.0,69095.0,67750.0],"net":[65497.0,50226.53,38466.5,63781.5,40393.2,58249.75,58939.41,61449.25,49181.0,57733.0,56940.75,44022.0,56132.75,49091.34,57999.28,72444.13,65729.0,66704.11,55312.25,56037.6,60303.25,45503.5,58693.07,59827.25],"disc":[-7613.0,-4695.25,-4653.5,-5788.5,-3524.25,-4195.25,-7008.25,-13308.75,-10399.0,-15489.25,-11614.25,-11588.0,-10572.25,-6023.15,-6777.5,-8841.0,-10426.0,-10663.25,-6292.75,-8617.4,-7606.75,-8631.5,-10221.25,-7922.75],"ret":[-85.0,-63.22,-170.0,-110.0,-92.55,-215.0,-477.34,-160.0,0.0,-272.75,-85.0,0.0,-300.0,-75.51,-83.22,-104.87,0.0,-172.64,-160.0,0.0,-255.0,-145.0,-180.68,0.0],"anc":[4256.5,3891.49,3267.0,4300.0,2023.45,4388.28,5181.66,6361.71,6291.94,9456.61,5610.08,5111.93,7746.52,4405.11,5276.01,6563.48,6452.35,7298.87,5338.53,6310.05,6146.45,5414.36,6793.9,6736.78],"labor":[7339.37,9532.7,8281.55,9762.02,8408.59,8914.82,9374.04,9872.07,8691.02,9803.72,8792.21,8569.66,8927.86,8234.72,8622.38,8515.35,8921.68,10140.61,9269.82,12084.32,9135.16,8776.6,9108.28,null],"hours":[389.3,497.6,433.6,513.5,443.0,468.5,485.1,508.0,444.5,506.6,453.3,445.8,464.5,397.4,438.1,437.1,459.2,490.6,475.3,575.9,461.9,442.5,461.5,null]},"WBG":{"gross":[52425.0,34123.0,27463.0,59863.0,40065.0,47345.0,46515.0,51460.0,38015.0,56515.0,41685.0,33800.0,40425.0,31965.0,35090.0,35810.0,37725.0,32875.0,28825.0,29675.0,34483.0,24630.0,33060.0,35070.0],"net":[47704.5,31891.5,26044.0,56974.23,37648.5,43487.0,42090.97,45404.29,32917.19,48149.55,36640.0,27605.61,34709.0,27695.6,31128.5,31020.0,33162.2,30601.75,25220.5,25974.25,30510.0,21976.7,28582.75,30312.0],"disc":[-4700.5,-2231.5,-1394.0,-2818.0,-2036.5,-3763.0,-4263.0,-5817.5,-4492.0,-8373.0,-4880.0,-5685.5,-5691.0,-4269.4,-3961.5,-4765.0,-4555.25,-2273.25,-3604.5,-3510.75,-3879.5,-2548.0,-4477.25,-4749.5],"ret":[-20.0,0.0,-25.0,-70.77,-380.0,-95.0,-161.03,-238.21,-605.81,7.55,-165.0,-508.89,-25.0,0.0,0.0,-25.0,-7.55,0.0,0.0,-190.0,-93.5,-105.3,0.0,-8.5],"anc":[2508.16,1887.5,1454.12,3660.23,3113.79,4432.11,4869.22,5858.93,3755.08,6548.0,4590.45,4219.03,5282.66,2653.04,3058.85,3343.93,3999.94,1584.05,3448.93,2545.55,3368.8,2484.8,3856.0,2943.64],"labor":[7404.01,8258.83,8811.39,10821.39,9242.59,9648.94,9203.0,8840.3,8135.71,8587.92,7990.39,6971.46,6669.27,5601.81,6390.63,5889.88,5872.3,6053.11,5980.31,6087.65,6000.76,5276.7,5237.27,null],"hours":[356.7,396.1,430.3,535.6,459.0,484.4,450.5,433.2,399.2,421.8,388.8,349.3,341.1,283.1,313.7,314.6,314.2,306.8,298.8,302.8,297.8,253.2,260.5,null]},"ATL":{"gross":[75143.0,46810.0,50350.0,89585.0,64745.0,77520.0,68010.0,69740.0,65690.0,82620.0,59745.0,64255.0,65835.0,73065.0,76925.0,78320.0,61440.0,61140.0,57175.0,58990.0,59575.0,46615.0,71360.0,53075.0],"net":[69785.65,42490.5,46605.5,83194.09,60418.21,71758.9,60103.0,64520.24,57118.0,70246.0,53952.5,58259.5,58441.96,64569.5,70108.25,67579.0,55803.77,51596.25,50659.5,51211.0,45959.25,41426.98,60520.0,48123.0],"disc":[-5109.0,-4294.5,-3554.5,-6155.0,-4231.0,-5602.75,-7752.0,-5032.0,-8410.0,-11779.0,-5722.5,-5910.5,-7322.25,-8470.5,-6486.75,-10741.0,-5107.75,-9373.75,-6439.0,-7779.0,-13505.75,-4900.75,-10735.0,-4875.5],"ret":[-248.35,-25.0,-190.0,-235.91,-95.79,-158.35,-155.0,-187.76,-162.0,-595.0,-70.0,-85.0,-70.79,-25.0,-330.0,0.0,-528.48,-170.0,-76.5,0.0,-110.0,-287.27,-105.0,-76.5],"anc":[4688.76,3179.4,2593.66,5184.09,5122.71,7343.35,6707.39,8726.63,9439.16,12519.84,7231.71,7642.96,8811.63,10806.39,7760.56,9742.98,4090.81,8184.39,6336.85,6926.19,6589.52,6343.96,8270.56,6507.61],"labor":[10871.06,12392.9,11495.93,13886.04,13367.74,13013.81,12816.03,12960.92,13329.16,12788.15,11645.25,13375.22,13604.62,13440.58,14159.96,13666.27,13092.53,12806.13,13172.39,12399.62,12009.69,12758.54,15745.99,null],"hours":[553.1,616.2,589.8,707.3,675.4,653.2,663.7,647.5,662.4,679.2,584.1,667.1,682.0,671.0,697.3,677.0,652.6,629.3,644.0,642.4,619.6,630.3,761.3,null]},"BOS":{"gross":[62083.0,49735.0,38120.0,63730.0,47845.0,55705.0,51675.0,56055.0,56115.0,54935.0,53255.0,46995.0,46870.0,48200.0,57360.0,56815.0,57090.0,50445.0,44025.0,33775.0,50830.0,46295.0,53875.0,40196.0],"net":[54763.01,43194.5,33411.5,60710.5,40784.5,47135.0,44956.5,47773.5,46515.25,47247.0,44282.54,37878.0,39805.5,41382.0,49116.48,50322.0,49984.5,43823.89,38866.25,27246.5,42305.75,41211.68,43374.75,35444.5],"disc":[-7133.5,-6265.5,-4513.5,-2659.5,-6700.5,-8361.0,-6633.5,-7661.5,-8899.75,-7663.0,-8817.25,-9082.0,-6846.0,-6728.0,-8015.5,-6353.0,-6730.5,-6489.5,-5128.75,-6303.5,-8524.25,-4707.5,-10225.25,-4696.5],"ret":[-186.49,-275.0,-195.0,-360.0,-360.0,-209.0,-85.0,-620.0,-700.0,-25.0,-155.21,-35.0,-218.5,-90.0,-228.02,-140.0,-375.0,-131.61,-30.0,-225.0,0.0,-375.82,-275.0,-55.0],"anc":[2353.8,1692.47,1879.49,2621.04,3011.63,4607.68,3510.28,4904.63,5343.9,5661.28,5716.12,4363.59,4908.34,4360.81,4646.9,3622.01,4680.93,5015.4,4655.39,3207.03,5885.2,4277.17,3622.83,2442.56],"labor":[8183.0,8399.16,8641.45,10330.43,8855.24,9701.63,9991.17,10354.21,9655.73,10058.56,10413.92,9802.6,9643.17,9416.32,10363.49,10282.17,9863.47,9817.77,9606.45,9572.48,9730.48,9740.15,10702.16,null],"hours":[383.3,439.2,391.0,479.7,400.8,460.4,465.7,483.3,447.7,467.6,481.0,448.6,437.8,425.1,466.3,464.8,443.1,448.7,421.9,426.9,428.4,435.3,473.5,null]},"UNION":{"gross":[61585.0,46540.0,40220.0,82225.0,60695.0,61575.0,59540.0,46908.0,51640.0,68700.0,58915.0,51925.0,61785.0,46100.0,63915.0,50820.0,49515.0,48715.0,50055.0,53745.0,52940.0,36550.0,53610.0,45574.0],"net":[56547.0,43508.5,36316.5,75878.5,54759.55,54971.75,49774.6,38565.9,41079.5,59116.5,46212.5,43650.0,52305.0,37973.0,54543.35,43852.55,40919.25,41860.0,41623.45,46620.5,45050.25,31958.5,45610.75,38721.15],"disc":[-4953.0,-3011.5,-3903.5,-6156.5,-5382.25,-6518.25,-9696.5,-7752.1,-10560.5,-9028.5,-12617.5,-8190.0,-9310.0,-7632.0,-8980.3,-6790.5,-8255.75,-6595.0,-7742.75,-6713.0,-7714.75,-4421.5,-7809.25,-6667.85],"ret":[-85.0,-20.0,0.0,-190.0,-553.2,-85.0,-68.9,-590.0,0.0,-555.0,-85.0,-85.0,-170.0,-495.0,-391.35,-176.95,-340.0,-260.0,-688.8,-411.5,-175.0,-170.0,-190.0,-185.0],"anc":[3407.66,3037.12,3292.6,5502.5,3360.47,3630.04,3764.29,4490.72,5955.17,6694.96,4958.63,5815.82,5671.65,5641.03,7534.41,6363.17,4219.58,4400.28,4456.53,5541.44,4610.25,3362.52,6254.23,3392.91],"labor":[8890.04,9908.92,9547.77,13306.84,10456.08,10451.8,11222.53,10318.73,10487.59,10814.23,10811.48,10176.3,9131.2,6769.15,7329.14,9650.32,9099.82,9245.69,9914.35,10358.78,11938.1,9532.34,9216.45,null],"hours":[420.2,455.3,436.1,637.7,484.0,483.3,541.2,487.4,486.7,522.1,510.1,480.1,494.8,366.0,385.3,449.5,420.0,429.4,466.4,471.6,529.5,441.0,470.3,null]},"GEO":{"gross":[59605.0,43735.0,31215.0,64500.0,45415.0,50030.0,52345.0,49930.0,49225.0,58940.0,51940.0,51895.0,52915.0,57178.0,60000.0,53935.0,52315.0,46305.0,44390.0,50345.0,46270.0,41125.0,48070.0,43750.0],"net":[54274.1,39321.72,28788.0,62581.0,43452.75,45667.85,48745.18,44854.5,40928.5,51697.1,46708.5,44798.0,45658.25,48570.65,52963.5,48312.5,46764.0,40659.75,39568.45,43297.71,41162.75,34666.5,42051.0,39573.0],"disc":[-5262.0,-4314.5,-2427.0,-1919.0,-1962.25,-4258.25,-3508.5,-5075.5,-8106.5,-7174.0,-5231.5,-7017.5,-7256.75,-8477.0,-7036.5,-5622.5,-5551.0,-5645.25,-4757.75,-6869.75,-5072.25,-6458.5,-6019.0,-4177.0],"ret":[-68.9,-98.78,0.0,0.0,0.0,-103.9,-91.32,0.0,-190.0,-68.9,0.0,-79.5,0.0,-130.35,0.0,0.0,0.0,0.0,-63.8,-177.54,-35.0,0.0,0.0,0.0],"anc":[2739.6,2502.22,2394.25,4746.53,3109.5,3474.1,3778.68,5657.0,5330.56,7659.29,5177.29,6206.49,5539.41,5979.28,7726.94,4366.8,4352.71,5001.47,4261.59,5874.83,4894.64,4219.52,5065.62,4708.56],"labor":[10816.53,11644.61,9743.95,12923.29,10673.34,10833.25,10610.69,9324.58,10035.33,10137.37,10563.95,10720.4,10189.8,10799.97,10343.14,10630.52,10935.13,10001.3,9428.7,9287.82,8515.38,8858.36,9226.58,null],"hours":[500.2,529.3,419.8,559.7,461.5,481.4,453.0,399.1,424.9,430.0,448.1,446.8,419.8,467.1,437.1,434.3,447.4,407.1,381.3,386.1,357.1,351.4,399.8,null]},"PHL":{"gross":[null,null,425.0,18140.0,22495.0,65375.0,69375.0,68665.0,72855.0,82008.0,68515.0,57570.0,64815.0,45765.0,53735.0,62180.0,47795.0,49930.0,50815.0,48060.0,45410.0,50655.0,50148.0,42485.0],"net":[null,null,425.0,18042.5,19921.5,57427.0,65809.25,63036.99,64687.0,71432.8,60307.75,51317.25,56203.0,38511.5,48195.5,53095.0,42446.25,43016.0,42429.5,40795.7,39544.75,42178.25,43975.25,37370.0],"disc":[null,null,0.0,-42.0,-2403.5,-7948.0,-3190.75,-5478.5,-7683.0,-9860.2,-7762.25,-5912.75,-8077.5,-6748.5,-5249.5,-8895.0,-5048.75,-6719.0,-7970.5,-6993.5,-5415.25,-7946.75,-6075.5,-5090.0],"ret":[null,null,0.0,-55.5,-170.0,0.0,-375.0,-149.51,-485.0,-715.0,-445.0,-340.0,-534.5,-505.0,-290.0,-190.0,-300.0,-195.0,-415.0,-270.8,-450.0,-530.0,-97.25,-25.0],"anc":[null,null,0.0,969.5,800.0,2594.58,2737.97,5886.17,6941.28,7794.61,4418.32,5026.0,5585.11,4935.44,5608.19,5917.8,4693.81,5660.39,3867.33,6251.1,3810.33,4544.65,4283.89,4216.0],"labor":[null,null,1995.36,6440.01,8194.14,9676.21,12000.03,12454.34,12949.83,13674.64,14439.64,12914.75,13761.62,11306.99,12427.24,12062.73,11434.6,10948.88,11505.98,11740.33,10764.59,11031.63,11406.59,null],"hours":[null,null,75.9,300.9,390.3,474.9,606.8,636.4,669.3,709.1,745.4,654.9,701.2,572.9,630.5,639.6,589.3,532.9,560.3,569.9,530.2,541.2,556.6,null]},"DAL":{"gross":[35795.0,25415.0,29630.0,47858.0,40181.0,37375.0,43590.0,34840.0,27585.0,41890.0,37335.0,28270.0,32730.0,27325.0,36460.0,33560.0,34105.0,25670.0,35590.0,27405.0,29280.0,20715.0,28160.0,23706.0],"net":[31151.0,22886.5,27844.49,46029.0,36347.25,35856.5,36612.72,31488.5,24576.0,35811.5,30561.0,24988.0,26764.0,21516.5,31910.0,28072.95,29711.0,21666.75,29772.85,23677.75,25072.25,17468.75,23962.5,20244.59],"disc":[-4474.0,-2528.5,-1633.5,-1804.0,-3643.75,-1448.5,-6148.0,-3246.5,-3009.0,-6078.5,-6599.0,-3282.0,-5881.0,-5732.0,-4550.0,-5317.05,-4394.0,-3918.25,-5817.15,-3642.25,-4122.75,-3161.25,-4127.5,-3461.41],"ret":[-170.0,0.0,-152.01,-25.0,-190.0,-70.0,-829.28,-105.0,0.0,0.0,-175.0,0.0,-85.0,-76.5,0.0,-170.0,0.0,-85.0,0.0,-85.0,-85.0,-85.0,-70.0,0.0],"anc":[1996.1,945.85,1788.51,2739.75,2455.17,2160.71,2557.73,3451.84,2792.9,4755.0,3753.0,2635.27,2677.49,2876.92,4133.36,3182.61,3172.87,2528.89,3897.07,2689.89,3224.47,1490.03,3292.02,2136.34],"labor":[7578.72,7742.89,8910.91,9946.85,8614.61,8282.84,8356.15,8014.34,7316.93,8023.37,7427.32,7551.78,8330.31,7577.11,7870.83,7449.25,8083.36,6999.99,7461.43,7774.35,7354.29,8063.11,7849.24,null],"hours":[380.5,361.0,433.1,492.1,421.1,403.3,404.9,396.6,340.6,388.6,359.2,355.9,398.2,362.2,368.9,354.5,382.1,340.7,353.1,359.1,360.4,367.2,361.2,null]},"MIA":{"gross":[29571.0,31415.0,27400.0,47000.0,28875.0,32320.0,30735.0,33895.0,36985.0,45190.0,36885.0,32520.0,33055.0,25945.0,31805.0,29975.0,31405.0,31590.0,30680.0,23350.0,20425.0,21455.0,21785.0,15758.0],"net":[27268.5,27804.0,24605.0,44726.5,24452.25,29274.5,25449.5,29695.5,31807.1,38493.0,31704.5,28049.5,26592.0,23616.0,28081.6,26536.0,28486.0,29081.5,27031.75,21054.25,17598.75,17027.0,17580.5,13238.5],"disc":[-2217.5,-3464.0,-2795.0,-2188.5,-4422.75,-2925.5,-4945.5,-4199.5,-5177.9,-5697.0,-5095.5,-4470.5,-6463.0,-2304.0,-3702.0,-3439.0,-2894.0,-2508.5,-3538.25,-2295.75,-2656.25,-4403.0,-4104.5,-2434.5],"ret":[-85.0,-147.0,0.0,-85.0,0.0,-120.0,-340.0,0.0,0.0,-1000.0,-85.0,0.0,0.0,-25.0,-21.4,0.0,-25.0,0.0,-110.0,0.0,-170.0,-25.0,-100.0,-85.0],"anc":[1737.0,2285.12,1748.28,2396.32,1811.12,1804.82,2597.98,2977.04,5861.54,2861.35,3436.02,2491.27,2697.53,2014.43,2198.5,2445.96,1982.76,1723.12,1759.0,1549.38,1450.88,1620.9,2228.24,936.24],"labor":[5483.08,6207.11,6442.75,8126.96,7928.91,6786.7,6703.92,5558.97,6440.45,6491.17,6586.58,5590.24,6315.81,6079.23,5986.95,6188.07,6582.16,6368.74,5449.1,5514.17,5351.51,4901.95,5003.52,null],"hours":[287.5,325.9,319.7,408.3,368.8,335.2,320.3,263.5,302.2,320.6,313.0,275.6,301.5,287.0,276.3,307.2,324.4,319.6,298.6,296.8,284.9,259.2,267.6,null]}}};
 
 // Google Maps ratings (sourced Oct 2026) — all Olfactory NYC locations
 const RATINGS = {
@@ -333,9 +336,192 @@ function MiniBar({ pct, color }) {
   );
 }
 
+// ── Trend drill-down (Leaderboard → click a rank badge) ─────────────────────
+const fmtMoney = v => v == null ? "—" : "$" + Math.round(v).toLocaleString();
+const TREND_FMT = {
+  "$":   fmtMoney,
+  "$2":  v => v == null ? "—" : "$" + v.toFixed(2),
+  "$K":  v => v == null ? "—" : "$" + (v / 1000).toFixed(1) + "K",
+  "pct": v => v == null ? "—" : v.toFixed(1) + "%",
+  "pct2":v => v == null ? "—" : v.toFixed(2) + "%",
+};
+const PERIOD_DAYS = 14;
+const safeDiv = (a, b) => (a == null || b == null || b === 0) ? null : a / b;
+
+const TREND_CONFIG = {
+  rplc: {
+    title: "Staffing Efficiency", metric: "Rev / Labor $",
+    raw: [
+      { key: "net",   label: "Net sales",  fmt: "$" },
+      { key: "labor", label: "Labor cost", fmt: "$" },
+    ],
+    derived: { label: "Rev / Labor $", fmt: "$2", fn: (h, i) => safeDiv(h.net[i], h.labor[i]) },
+    note: "Labor comes from Rippling pay periods. The newest period shows once it is complete in the export.",
+  },
+  anc: {
+    title: "Best Upsellers", metric: "Ancillary %",
+    raw: [
+      { key: "anc",   label: "Ancillary net sales", fmt: "$" },
+      { key: "gross", label: "Gross sales",         fmt: "$" },
+    ],
+    derived: { label: "Ancillary %", fmt: "pct", fn: (h, i) => { const r = safeDiv(h.anc[i], h.gross[i]); return r == null ? null : r * 100; } },
+    note: "Ancillary = net sales of everything except Custom Scent and Intense Custom Scent.",
+  },
+  splr: {
+    title: "Sales / Rent $", metric: "Sales / Rent",
+    raw: [ { key: "net", label: "Net sales", fmt: "$" } ],
+    derived: { label: "Sales / Rent (annualized)", fmt: "$2", fn: (h, i, code) => { const l = LEASE[code]; return (h.net[i] == null || !l) ? null : (h.net[i] * 365 / PERIOD_DAYS) / l.rent; } },
+    note: "Rent is fixed for the year, so this moves only with net sales.",
+  },
+  splseat: {
+    title: "Space Efficiency", metric: "Sales / Seat",
+    raw: [ { key: "net", label: "Net sales", fmt: "$" } ],
+    derived: { label: "Sales / Seat (annualized)", fmt: "$K", fn: (h, i, code) => { const s = SEATS[code]; return (h.net[i] == null || !s) ? null : (h.net[i] * 365 / PERIOD_DAYS) / s; } },
+    note: "Seat count is fixed, so this moves only with net sales.",
+  },
+  ret_pct: {
+    title: "Product Satisfaction", metric: "Returns % of sales",
+    raw: [
+      { key: "ret", label: "Returns", fmt: "$", abs: true },
+      { key: "net", label: "Net sales", fmt: "$" },
+    ],
+    derived: { label: "Returns %", fmt: "pct2", fn: (h, i) => { const r = safeDiv(h.ret[i] == null ? null : Math.abs(h.ret[i]), h.net[i]); return r == null ? null : r * 100; } },
+    note: null,
+  },
+  turn:   { title: "Happiest Staff",     metric: "Turnover rate", raw: [], derived: null, note: "Turnover is entered by hand and has no history yet, so there's no trend to show." },
+  google: { title: "Happiest Customers", metric: "Google rating", raw: [], derived: null, note: "Google ratings are entered by hand and have no history yet, so there's no trend to show." },
+};
+
+const fmtPeriod = (iso, withEnd) => {
+  const d = new Date(iso + "T00:00:00");
+  const s = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  if (!withEnd) return s;
+  const e = new Date(d.getTime() + (PERIOD_DAYS - 1) * 86400000);
+  return s + " – " + e.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+};
+
+function seriesFor(code, spec, cfg) {
+  const h = HISTORY.stores[code];
+  if (!h) return HISTORY.periods.map(() => null);
+  if (spec.fn) return HISTORY.periods.map((_, i) => spec.fn(h, i, code));
+  return h[spec.key].map(v => v == null ? null : (spec.abs ? Math.abs(v) : v));
+}
+function medianSeries(spec) {
+  const codes = Object.keys(HISTORY.stores);
+  return HISTORY.periods.map((_, i) => {
+    const vals = codes.map(c => seriesFor(c, spec)[i]).filter(v => v != null && isFinite(v)).sort((a, b) => a - b);
+    if (!vals.length) return null;
+    const m = Math.floor(vals.length / 2);
+    return vals.length % 2 ? vals[m] : (vals[m - 1] + vals[m]) / 2;
+  });
+}
+
+function TrendChart({ label, values, median, fmt, color, hover, setHover }) {
+  const W = 640, H = 150, PL = 8, PR = 8, PT = 12, PB = 22;
+  const n = values.length;
+  const all = [...values, ...median].filter(v => v != null && isFinite(v));
+  if (!all.length) return null;
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (hi === lo) { hi += 1; lo -= 1; }
+  const pad = (hi - lo) * 0.08; lo = Math.max(0, lo - pad); hi += pad;
+  const x = i => PL + (n === 1 ? 0 : i * (W - PL - PR) / (n - 1));
+  const y = v => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
+  const path = vals => {
+    let d = "", pen = false;
+    vals.forEach((v, i) => {
+      if (v == null || !isFinite(v)) { pen = false; return; }
+      d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true;
+    });
+    return d;
+  };
+  const f = TREND_FMT[fmt];
+  const lastIdx = (() => { for (let i = n - 1; i >= 0; i--) if (values[i] != null) return i; return -1; })();
+  const idx = hover != null && values[hover] != null ? hover : lastIdx;
+  const onMove = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width * W;
+    const i = Math.round((px - PL) / ((W - PL - PR) / (n - 1)));
+    setHover(Math.max(0, Math.min(n - 1, i)));
+  };
+  const ticks = [0, Math.floor((n - 1) / 3), Math.floor(2 * (n - 1) / 3), n - 1];
+  return (
+    <div style={{ marginBottom: 18 }}>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: 4 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: "#334155" }}>{label}</div>
+        <div style={{ fontSize: 12, color: "#64748B", fontVariantNumeric: "tabular-nums" }}>
+          {idx >= 0 && <><span style={{ color: "#94A3B8" }}>{fmtPeriod(HISTORY.periods[idx], true)}:</span> <b style={{ color: "#0F172A" }}>{f(values[idx])}</b> <span style={{ color: "#94A3B8" }}>· median {f(median[idx])}</span></>}
+        </div>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block", touchAction: "none" }}
+        onMouseMove={onMove} onMouseLeave={() => setHover(null)} onTouchStart={e => onMove(e.touches[0] ? { currentTarget: e.currentTarget, clientX: e.touches[0].clientX } : e)}>
+        <line x1={PL} x2={W - PR} y1={H - PB} y2={H - PB} stroke="#E2E8F0" />
+        <path d={path(median)} fill="none" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="4 4" />
+        <path d={path(values)} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+        {idx >= 0 && <>
+          <line x1={x(idx)} x2={x(idx)} y1={PT} y2={H - PB} stroke="#CBD5E1" strokeWidth="1" />
+          <circle cx={x(idx)} cy={y(values[idx])} r="4.5" fill={color} stroke="#fff" strokeWidth="2" />
+        </>}
+        {ticks.map(i => (
+          <text key={i} x={x(i)} y={H - 6} fontSize="11" fill="#94A3B8" textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}>{fmtPeriod(HISTORY.periods[i])}</text>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function TrendModal({ code, metricKey, onClose }) {
+  const [hover, setHover] = useState(null);
+  const cfg = TREND_CONFIG[metricKey];
+  const store = enriched.find(s => s.code === code);
+  React.useEffect(() => {
+    const onKey = e => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  if (!cfg || !store) return null;
+  const charts = [
+    ...(cfg.derived ? [{ ...cfg.derived, color: "#4F46E5", spec: cfg.derived }] : []),
+    ...cfg.raw.map(r => ({ ...r, color: "#0F766E", spec: r })),
+  ];
+  return (
+    <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.45)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, zIndex: 50 }}>
+      <div onClick={e => e.stopPropagation()} role="dialog" aria-label={`${store.name} ${cfg.metric} trend`}
+        style={{ background: "#fff", borderRadius: 14, width: "100%", maxWidth: 720, maxHeight: "90vh", overflow: "auto", padding: "20px 22px", boxShadow: "0 20px 50px rgba(0,0,0,0.2)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 14 }}>
+          <div>
+            <div style={{ fontSize: 11, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 500 }}>{cfg.title} · {cfg.metric}</div>
+            <div style={{ fontSize: 18, fontWeight: 600, color: "#0F172A", marginTop: 2 }}>{store.name}</div>
+            <div style={{ fontSize: 12, color: "#94A3B8", marginTop: 2 }}>Two-week periods since {new Date(HISTORY.periods[0] + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · rank #{store.ranks[metricKey]} of {enriched.length} right now</div>
+          </div>
+          <button onClick={onClose} aria-label="Close" style={{ border: "1px solid #E2E8F0", background: "#fff", borderRadius: 8, width: 32, height: 32, cursor: "pointer", fontSize: 16, color: "#475569", flexShrink: 0 }}>×</button>
+        </div>
+        {charts.length > 0 ? (
+          <>
+            <div style={{ display: "flex", gap: 16, fontSize: 11, color: "#64748B", marginBottom: 12 }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 16, height: 3, background: "#0F766E", borderRadius: 2 }} />{store.name}</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 16, borderTop: "2px dashed #94A3B8" }} />All-store median</span>
+            </div>
+            {charts.map(c => (
+              <TrendChart key={c.label} label={c.label} fmt={c.fmt} color={c.color}
+                values={seriesFor(code, c.spec)} median={medianSeries(c.spec)}
+                hover={hover} setHover={setHover} />
+            ))}
+          </>
+        ) : (
+          <div style={{ padding: "24px 0", fontSize: 13, color: "#475569" }}>
+            Current value: <b>{metricKey === "google" ? store.google.toFixed(1) + " ★" : store.turn.toFixed(1) + "%"}</b>
+          </div>
+        )}
+        {cfg.note && <div style={{ fontSize: 12, color: "#64748B", background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 8, padding: "8px 12px" }}>{cfg.note}</div>}
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [selected, setSelected] = useState(enriched[0].code);
   const [view, setView] = useState("detail"); // "detail" | "table"
+  const [trend, setTrend] = useState(null); // { code, key } for the trend drill-down
   const store = enriched.find(s => s.code === selected);
   const pStore = prevByCode[store.code];
   const ss = scoreStyle(store.score);
@@ -347,7 +533,7 @@ function App() {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "#0F172A" }}>Store Scorecards</h1>
-          <p style={{ margin: "3px 0 0", fontSize: 13, color: "#64748B" }}>Aug 5 – Nov 3, 2026 (Last 90 Days) · Shopify POS + Rippling <span style={{color:"#94A3B8"}}>(all stores Aug 10 – Nov 1)</span></p>
+          <p style={{ margin: "3px 0 0", fontSize: 13, color: "#64748B" }}>Sep 2 – Dec 1, 2026 (Last 90 Days) · Shopify POS + Rippling <span style={{color:"#94A3B8"}}>(all stores Aug 24 – Nov 24)</span></p>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           {["detail", "table"].map(v => (
@@ -358,6 +544,8 @@ function App() {
           ))}
         </div>
       </div>
+
+      {trend && <TrendModal code={trend.code} metricKey={trend.key} onClose={() => setTrend(null)} />}
 
       {view === "table" ? (
         // Rank Matrix Leaderboard
@@ -420,7 +608,9 @@ function App() {
                       const pv = prevByCode[s.code];
                       const { delta: vd, deltaGood: vg } = RANK_KEY_DELTA[key] ? RANK_KEY_DELTA[key](s, pv) : {};
                       return (
-                        <td key={key} style={{ padding: "14px 20px", textAlign: "center" }}>
+                        <td key={key} title="Click to see the trend" onClick={e => { e.stopPropagation(); setTrend({ code: s.code, key }); }}
+                            onMouseEnter={e => e.currentTarget.style.background = "#EEF2FF"} onMouseLeave={e => e.currentTarget.style.background = ""}
+                            style={{ padding: "14px 20px", textAlign: "center", cursor: "zoom-in" }}>
                           <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
                             <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 34, height: 34, borderRadius: "50%", background: bg, border: `2px solid ${border}`, color: text, fontSize: 15, fontWeight: 700 }}>
                               {rank}
@@ -454,7 +644,7 @@ function App() {
                 <span style={{ fontSize: 11, color: "#64748B" }}>{label}</span>
               </div>
             ))}
-            <span style={{ fontSize: 11, color: "#94A3B8", marginLeft: "auto" }}>Click any row to see full store detail →</span>
+            <span style={{ fontSize: 11, color: "#94A3B8", marginLeft: "auto" }}>Click a rank to see its trend · click a store name for full detail →</span>
           </div>
         </div>
       ) : (
