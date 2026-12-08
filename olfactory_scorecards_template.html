@@ -64,18 +64,32 @@
     const { useState } = React;
 
 const ANCILLARY = {
-  "BLK":   { anc_net: 59980.72, anc_pct: 9.17, anc_orders: 0, py_net: 0, pct_chg: null },
-  "MOT":   { anc_net: 39871.41, anc_pct: 9.51, anc_orders: 0, py_net: 0, pct_chg: null },
-  "ATL":   { anc_net: 45432.26, anc_pct: 11.92, anc_orders: 0, py_net: 0, pct_chg: null },
-  "UNION": { anc_net: 29322.26, anc_pct: 9.36, anc_orders: 0, py_net: 0, pct_chg: null },
-  "PHL":   { anc_net: 29775.69, anc_pct: 9.61, anc_orders: 0, py_net: 0, pct_chg: null },
-  "GEO":   { anc_net: 31136.31, anc_pct: 10.57, anc_orders: 0, py_net: 0, pct_chg: null },
-  "BOS":   { anc_net: 26237.88, anc_pct: 9.09, anc_orders: 0, py_net: 0, pct_chg: null },
-  "WBG":   { anc_net: 19426.72, anc_pct: 9.72, anc_orders: 0, py_net: 0, pct_chg: null },
-  "DAL":   { anc_net: 18349.59, anc_pct: 10.25, anc_orders: 0, py_net: 0, pct_chg: null },
-  "MIA":   { anc_net: 10173.76, anc_pct: 6.98, anc_orders: 0, py_net: 0, pct_chg: null },
+  "BLK":   { anc_net: 60071.75, anc_pct: 9.15, anc_orders: 0, py_net: 0, pct_chg: null },
+  "MOT":   { anc_net: 38856.95, anc_pct: 9.36, anc_orders: 0, py_net: 0, pct_chg: null },
+  "ATL":   { anc_net: 49797.82, anc_pct: 13.37, anc_orders: 0, py_net: 0, pct_chg: null },
+  "UNION": { anc_net: 30507.48, anc_pct: 9.80, anc_orders: 0, py_net: 0, pct_chg: null },
+  "PHL":   { anc_net: 30327.86, anc_pct: 9.77, anc_orders: 0, py_net: 0, pct_chg: null },
+  "GEO":   { anc_net: 32192.46, anc_pct: 10.98, anc_orders: 0, py_net: 0, pct_chg: null },
+  "BOS":   { anc_net: 26509.27, anc_pct: 9.22, anc_orders: 0, py_net: 0, pct_chg: null },
+  "WBG":   { anc_net: 19926.11, anc_pct: 10.12, anc_orders: 0, py_net: 0, pct_chg: null },
+  "DAL":   { anc_net: 17704.06, anc_pct: 10.12, anc_orders: 0, py_net: 0, pct_chg: null },
+  "MIA":   { anc_net: 10576.68, anc_pct: 7.50, anc_orders: 0, py_net: 0, pct_chg: null },
 };
 const stores = [
+  { name: "Bleecker Street",     code: "BLK",   city: "New York, NY",      gross_sales: 656793.00,  net_sales: 496669.73,  discounts: -158295.75,  returns: -1827.52,  labor_cost: 108285.52, hours: 5078.06, headcount: 32, event_rev: 127926.00 },
+  { name: "Atlanta Ponce Market",  code: "ATL",   city: "Atlanta, GA",       gross_sales: 372435.00,  net_sales: 321175.98,  discounts: -50680.25,  returns: -578.77,  labor_cost: 79629.64, hours: 3964.56, headcount: 21, event_rev: 22467.00 },
+  { name: "281 Mott Street",     code: "MOT",   city: "New York, NY",      gross_sales: 414975.00,  net_sales: 361765.63,  discounts: -52376.15,  returns: -833.22,  labor_cost: 57628.39, hours: 2890.72, headcount: 29, event_rev: 112707.00 },
+  { name: "Union Market",        code: "UNION", city: "Washington, DC",    gross_sales: 311289.00,  net_sales: 264737.10,  discounts: -44731.60,  returns: -1820.30,  labor_cost: 58893.41, hours: 2801.66, headcount: 17, event_rev: 12770.00 },
+  { name: "Boston Newbury",      code: "BOS",   city: "Boston, MA",        gross_sales: 287571.00,  net_sales: 240559.43,  discounts: -45965.75,  returns: -1045.82,  labor_cost: 58432.02, hours: 2594.63, headcount: 13, event_rev: 40191.00 },
+  { name: "Georgetown",          code: "GEO",   city: "Washington, DC",    gross_sales: 293180.00,  net_sales: 257162.21,  discounts: -35805.25,  returns: -212.54,  labor_cost: 53587.77, hours: 2198.30, headcount: 8, event_rev: 33325.00 },
+  { name: "Williamsburg",        code: "WBG",   city: "Brooklyn, NY",      gross_sales: 196853.00,  net_sales: 172177.95,  discounts: -24184.25,  returns: -490.80,  labor_cost: 34177.31, hours: 1696.78, headcount: 17, event_rev: 10627.00 },
+  { name: "Philadelphia",        code: "PHL",   city: "Philadelphia, PA",  gross_sales: 310278.00,  net_sales: 263362.45,  discounts: -45127.50,  returns: -1788.05,  labor_cost: 66416.17, hours: 3245.75, headcount: 14, event_rev: 19343.00 },
+  { name: "Dallas",              code: "DAL",   city: "Dallas, TX",        gross_sales: 174891.00,  net_sales: 149507.84,  discounts: -25058.16,  returns: -325.00,  labor_cost: 45583.17, hours: 2138.85, headcount: 11, event_rev: 8146.00 },
+  { name: "Wynwood",             code: "MIA",   city: "Miami, FL",         gross_sales: 140973.00,  net_sales: 120180.25,  discounts: -20302.75,  returns: -490.00,  labor_cost: 31134.72, hours: 1668.62, headcount: 8, event_rev: 14426.00 },
+];
+
+// Previous period data (shifted from prior run) for week-on-week comparison
+const PREV_STORES = [
   { name: "Bleecker Street",     code: "BLK",   city: "New York, NY",      gross_sales: 654322.00,  net_sales: 503664.98,  discounts: -148869.50,  returns: -1787.52,  labor_cost: 117746.70, hours: 5583.32, headcount: 34, event_rev: 127926.00 },
   { name: "Atlanta Ponce Market",  code: "ATL",   city: "Atlanta, GA",       gross_sales: 381005.00,  net_sales: 325721.98,  discounts: -54627.75,  returns: -655.27,  labor_cost: 86268.27, hours: 4288.83, headcount: 21, event_rev: 22467.00 },
   { name: "281 Mott Street",     code: "MOT",   city: "New York, NY",      gross_sales: 419465.00,  net_sales: 364533.24,  discounts: -54040.90,  returns: -890.86,  labor_cost: 63977.27, hours: 3187.09, headcount: 32, event_rev: 112707.00 },
@@ -88,31 +102,17 @@ const stores = [
   { name: "Wynwood",             code: "MIA",   city: "Miami, FL",         gross_sales: 145773.00,  net_sales: 125084.75,  discounts: -20198.25,  returns: -490.00,  labor_cost: 35861.46, hours: 1901.12, headcount: 9, event_rev: 14426.00 },
 ];
 
-// Previous period data (shifted from prior run) for week-on-week comparison
-const PREV_STORES = [
-  { name: "Bleecker Street",      code: "BLK",   city: "New York, NY",       gross_sales: 663496.00,  net_sales: 508875.08,  discounts: -152933.50, returns: -1687.42,  labor_cost: 108153.54, hours: 5110.60, headcount: 33, event_rev: 127926.00 },
-  { name: "Atlanta Ponce Market", code: "ATL",   city: "Atlanta, GA",        gross_sales: 380320.00,  net_sales: 324799.23,  discounts: -54695.50,  returns: -825.27,  labor_cost: 79608.34, hours: 3964.58, headcount: 20, event_rev: 22467.00  },
-  { name: "281 Mott Street",      code: "MOT",   city: "New York, NY",       gross_sales: 425620.00,  net_sales: 368449.78,  discounts: -56256.90,  returns: -913.32,   labor_cost: 59127.11, hours: 2937.31, headcount: 32, event_rev: 112707.00 },
-  { name: "Union Market",         code: "UNION", city: "Washington, DC",     gross_sales: 319905.00,  net_sales: 273204.95,  discounts: -44804.75,  returns: -1895.30,  labor_cost: 60603.74, hours: 2829.60, headcount: 18, event_rev: 12770.00  },
-  { name: "Boston Newbury",       code: "BOS",   city: "Boston, MA",         gross_sales: 298391.00,  net_sales: 253960.32,  discounts: -43338.25,  returns: -1092.43,  labor_cost: 59653.05, hours: 2658.57, headcount: 13, event_rev: 40191.00  },
-  { name: "Georgetown",           code: "GEO",   city: "Washington, DC",     gross_sales: 296915.00,  net_sales: 259713.66,  discounts: -36925.00,  returns: -276.34,   labor_cost: 51933.26, hours: 2093.01, headcount: 8, event_rev: 33325.00  },
-  { name: "Williamsburg",         code: "WBG",   city: "Brooklyn, NY",       gross_sales: 201653.00,  net_sales: 178079.45,  discounts: -23184.75,  returns: -388.80,    labor_cost: 34928.36, hours: 1733.84, headcount: 18, event_rev: 10627.00  },
-  { name: "Philadelphia",         code: "PHL",   city: "Philadelphia, PA",   gross_sales: 316058.00,  net_sales: 270413.95,  discounts: -43661.00,  returns: -1983.05,  labor_cost: 67652.47, hours: 3304.44, headcount: 15, event_rev: 19343.00  },
-  { name: "Dallas",               code: "DAL",   city: "Dallas, TX",         gross_sales: 178593.00,  net_sales: 151908.19,  discounts: -26274.81,  returns: -410.00,   labor_cost: 46015.91, hours: 2162.89, headcount: 11, event_rev: 8146.00   },
-  { name: "Wynwood",              code: "MIA",   city: "Miami, FL",          gross_sales: 155505.00,  net_sales: 134729.25,  discounts: -20370.75,  returns: -405.00,   labor_cost: 32864.40, hours: 1740.84, headcount: 9, event_rev: 14426.00  },
-];
-
 const PREV_ANCILLARY = {
-  "BLK":   { anc_net: 60854.50, anc_pct: 9.17, anc_orders: 0, py_net: 0, pct_chg: null },
-  "MOT":   { anc_net: 40681.30, anc_pct: 9.56, anc_orders: 0, py_net: 0, pct_chg: null },
-  "ATL":   { anc_net: 45621.39, anc_pct: 12.00, anc_orders: 0, py_net: 0, pct_chg: null },
-  "UNION": { anc_net: 30241.35, anc_pct: 9.45, anc_orders: 0, py_net: 0, pct_chg: null },
-  "PHL":   { anc_net: 29977.63, anc_pct: 9.48, anc_orders: 0, py_net: 0, pct_chg: null },
-  "GEO":   { anc_net: 31966.01, anc_pct: 10.77, anc_orders: 0, py_net: 0, pct_chg: null },
-  "BOS":   { anc_net: 27093.87, anc_pct: 9.08, anc_orders: 0, py_net: 0, pct_chg: null },
-  "WBG":   { anc_net: 18993.13, anc_pct: 9.42, anc_orders: 0, py_net: 0, pct_chg: null },
-  "DAL":   { anc_net: 17629.63, anc_pct: 9.87, anc_orders: 0, py_net: 0, pct_chg: null },
-  "MIA":   { anc_net: 10822.59, anc_pct: 6.96, anc_orders: 0, py_net: 0, pct_chg: null },
+  "BLK":   { anc_net: 59980.72, anc_pct: 9.17, anc_orders: 0, py_net: 0, pct_chg: null },
+  "MOT":   { anc_net: 39871.41, anc_pct: 9.51, anc_orders: 0, py_net: 0, pct_chg: null },
+  "ATL":   { anc_net: 45432.26, anc_pct: 11.92, anc_orders: 0, py_net: 0, pct_chg: null },
+  "UNION": { anc_net: 29322.26, anc_pct: 9.36, anc_orders: 0, py_net: 0, pct_chg: null },
+  "PHL":   { anc_net: 29775.69, anc_pct: 9.61, anc_orders: 0, py_net: 0, pct_chg: null },
+  "GEO":   { anc_net: 31136.31, anc_pct: 10.57, anc_orders: 0, py_net: 0, pct_chg: null },
+  "BOS":   { anc_net: 26237.88, anc_pct: 9.09, anc_orders: 0, py_net: 0, pct_chg: null },
+  "WBG":   { anc_net: 19426.72, anc_pct: 9.72, anc_orders: 0, py_net: 0, pct_chg: null },
+  "DAL":   { anc_net: 18349.59, anc_pct: 10.25, anc_orders: 0, py_net: 0, pct_chg: null },
+  "MIA":   { anc_net: 10173.76, anc_pct: 6.98, anc_orders: 0, py_net: 0, pct_chg: null },
 };
 
 // Trend history — biweekly buckets aligned to Rippling pay periods (Mon–Sun x2). Labor null = pay period not yet complete in export.
@@ -533,7 +533,7 @@ function App() {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "#0F172A" }}>Store Scorecards</h1>
-          <p style={{ margin: "3px 0 0", fontSize: 13, color: "#64748B" }}>Sep 2 – Dec 1, 2026 (Last 90 Days) · Shopify POS + Rippling <span style={{color:"#94A3B8"}}>(all stores Aug 24 – Nov 24)</span></p>
+          <p style={{ margin: "3px 0 0", fontSize: 13, color: "#64748B" }}>Sep 9 – Dec 8, 2026 (Last 90 Days) · Shopify POS + Rippling <span style={{color:"#94A3B8"}}>(all stores Sep 7 – Nov 29)</span></p>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           {["detail", "table"].map(v => (
